@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy 50th, Dad</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F3FD;--ink:#2A1250;--soft:#5B2A9B;--gold:#C9962B;--gold-l:#E8C468;--card:#FFFFFF;--line:#2A125026;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150A29;--ink:#F7F3FD;--soft:#C7A8F5;--gold:#E8C468;--card:#21113F;--line:#F7F3FD2E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#150A29;--ink:#F7F3FD;--soft:#C7A8F5;--gold:#E8C468;--card:#21113F;--line:#F7F3FD2E;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Jost","Helvetica Neue",Arial,sans-serif;font-size:1.1rem;line-height:1.7}
+h1,h2,.serif{font-family:"Playfair Display",Georgia,serif}
+.hero{position:relative;min-height:78vh;display:grid;align-items:end;color:#fff;background:url(coverage.JPG) center/cover no-repeat,linear-gradient(160deg,#2A1250 0%,#5B2A9B 60%,#7A45C4 100%);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#2A125000 30%,#2A1250E6 100%)}
+.hero .in{position:relative;padding:3rem 1.5rem 3.2rem;max-width:46rem;margin:0 auto;width:100%}
+.badge{display:inline-grid;place-items:center;width:4.2rem;height:4.2rem;border:2px solid var(--gold-l);border-radius:50%;color:var(--gold-l);font-family:"Playfair Display",Georgia,serif;font-size:1.7rem;font-weight:700;margin-bottom:1.2rem}
+.hero h1{font-size:clamp(2.6rem,9vw,5rem);line-height:1.05;margin:0;font-weight:700}
+.hero .tag{margin:.9rem 0 0;font-size:1.25rem;color:#fff;opacity:.9}
+.hero .in{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hero .in{animation:none}}
+.tools{position:absolute;top:calc(env(safe-area-inset-top,0px) + .8rem);right:.8rem;z-index:2;display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end}
+button{font:inherit;font-weight:500;font-size:.95rem;border-radius:999px;padding:.55rem 1.1rem;cursor:pointer;border:1px solid var(--gold-l);background:#2A1250B3;color:#fff}
+button.gold{background:var(--gold-l);color:#2A1250;border-color:var(--gold-l)}
+button:focus-visible{outline:3px solid var(--gold-l);outline-offset:3px}
+main{max-width:46rem;margin:0 auto;padding:0 1.5rem}
+section{padding:4rem 0 1rem}
+h2{font-size:1.7rem;margin:0 0 1.2rem;color:var(--soft);font-weight:500;font-style:italic}
+.frame{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#2A1250,#5B2A9B);border-radius:10px;overflow:hidden;display:grid;place-items:center;color:#fff;border:2px solid var(--gold)}
+.frame video{position:absolute;inset:0;width:100%;height:100%;background:#000;display:none}
+.frame.on video{display:block}.frame.on .pick{display:none}
+.pick{text-align:center;padding:1rem}.pick small{display:block;margin-top:.8rem;opacity:.8}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:2rem 1.6rem}
+.msg p{margin:0 0 1.2rem}
+.msg .lead{font-family:"Playfair Display",Georgia,serif;font-size:1.65rem;line-height:1.35}
+.msg .sign{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--gold);font-size:1.3rem;margin:1.6rem 0 0}
+.editing [data-edit]{outline:2px dashed var(--gold);outline-offset:4px;border-radius:4px}
+.bar{display:flex;gap:.6rem;align-items:center;margin-top:1rem;min-height:2.6rem;flex-wrap:wrap}
+.bar button{background:transparent;color:var(--ink);border-color:var(--gold)}
+.bar button.gold{background:var(--gold-l);color:#2A1250}
+.bar span{font-size:.9rem;opacity:.7}
+footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--soft);font-family:"Playfair Display",Georgia,serif;font-style:italic}
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+  <div class="in">
+    <div class="badge" aria-hidden="true">50</div>
+    <h1 data-edit="title">Happy 50th, Dad</h1>
+    <p class="tag" data-edit="tag">Fifty years of being the one we count on.</p>
+  </div>
+</header>
+<main>
+  <section>
+    <h2>A little something for you</h2>
+    <div class="frame on" id="frame">
+      <video id="vid" src="video.mp4" controls playsinline preload="metadata"></video>
+    </div>
+  </section>
+  <section>
+    <h2>From all of us</h2>
+    <div class="msg" id="msgbox">
+      <div data-edit="body" id="body">
+        <p class="lead">Dad, fifty years. You never made a big deal of your birthdays, so this time we’re making one for you.</p>
+        <p>Thank you for the early mornings, the rides, and the quiet advice we didn’t know we needed until later. You never gave speeches about how to live. You showed up, again and again, and we noticed every single time.</p>
+        <p>You’ve built a life that others look up to, and a family that knows it is loved. We’re proud to be yours.</p>
+        <p>Whatever the next fifty bring, we’ll be right there with you. Happy birthday, Dad. We love you.</p>
+        <p class="sign">Your family</p>
+      </div>
+    </div>
+    <div class="bar">
+      <button type="button" id="editBtn">Edit text</button>
+      <button type="button" class="gold" id="saveBtn" hidden>Save</button>
+      <button type="button" id="resetBtn" hidden>Reset</button>
+      <span id="note"></span>
+    </div>
+  </section>
+</main>
+<footer>Made with love for Dad’s 50th</footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var els=document.querySelectorAll('[data-edit]'),defaults={};
+els.forEach(function(e){defaults[e.dataset.edit]=e.innerHTML});
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function save(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+function drop(k){try{localStorage.removeItem(k)}catch(e){}}
+els.forEach(function(e){var s=load('d50:'+e.dataset.edit);if(s)e.innerHTML=s});
+function setEdit(on){document.body.classList.toggle('editing',on);els.forEach(function(e){e.contentEditable=on?'true':'false'});$('editBtn').hidden=on;$('saveBtn').hidden=!on;$('resetBtn').hidden=!on;if(on)$('note').textContent='Tap any dashed text to change it.'}
+els.forEach(function(e){e.addEventListener('paste',function(ev){ev.preventDefault();var t=(ev.clipboardData||window.clipboardData).getData('text');document.execCommand('insertText',false,t)})});
+$('editBtn').onclick=function(){setEdit(true)};
+$('saveBtn').onclick=function(){var ok=true;els.forEach(function(e){if(!save('d50:'+e.dataset.edit,e.innerHTML))ok=false});setEdit(false);$('note').textContent=ok?'Saved on this device.':'Could not save here, so changes last until you close the page.'};
+$('resetBtn').onclick=function(){els.forEach(function(e){e.innerHTML=defaults[e.dataset.edit];drop('d50:'+e.dataset.edit)});setEdit(false);$('note').textContent='Back to the original text.'};
+</script>
+</body>
+</html>
